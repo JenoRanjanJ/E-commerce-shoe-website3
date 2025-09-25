@@ -1,0 +1,2 @@
+Font Style: Libre Baskerville
+Color Codes: #2F4F4F (Dark slate gray), #FFA0A0(Pale Red)

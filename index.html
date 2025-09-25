@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="index.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+     font-family: 'Libre Baskerville', serif;
+
+    }
+    body {
+      font-family: 'Libre Baskerville', serif;
+    }
+
+    /* Header Container */
+    .shoe-header {
+      background-color: #2F4F4F;
+      padding: 10px 20px;
+    }
+
+    /* Logo */
+    .shoe-logo img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Search Box */
+    .shoe-search {
+      position: relative;
+      width: 450px;
+      margin-left: 20px;
+    }
+
+    .shoe-search input {
+      width: 100%;
+      padding: 5px 30px 8px 40px; /* space for icons */
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .shoe-search input::placeholder {
+      color: grey;
+      font-weight: bold;
+    }
+
+    /* Search Icon */
+    .shoe-search .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%) scaleX(-1); /* mirrored by default */
+      color: black;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    /* Cross Icon */
+    .shoe-search .close-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border-radius: 50%;
+      padding: 2px;
+      color: black;
+      cursor: pointer;
+      display: none;
+      transition: opacity 0.3s ease;
+      border: 2px solid black;
+    }
+
+    /* Navbar Links */
+    .shoe-nav .nav-link {
+      color: white !important;
+      margin-left: 4px;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0px;
+    }
+
+    .shoe-nav .nav-link:hover,
+    .shoe-nav .nav-link.active {
+      color: #FFA0A0 !important;
+    }
+
+    /* Cart Badge */
+    .shoe-cart-icon {
+      position: relative;
+    }
+
+    .shoe-cart-badge {
+      position: absolute;
+      top: -12px;
+      right: -11px;
+      background: white;
+      color: #FFA0A0;
+      border-radius: 50%;
+      padding: 0px 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* Hamburger Icon FIX */
+    .navbar-toggler {
+      border: none;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .shoe-search {
+        width: 100%;
+        margin: 10px 0;
+      }
+      .shoe-logo img {
+        width: 100px;
+        height: 100px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .shoe-search {
+        width: 500px;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .shoe-search {
+        width: 400px;
+      }
+      .shoe-logo img {
+        width: 90px;
+        height: 90px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .shoe-search {
+        width: 100%;
+        margin: 10px 0;
+      }
+      .shoe-logo img {
+        width: 80px;
+        height: 80px;
+      }
+      .shoe-nav .nav-link {
+        margin: 8px 0;
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shoe-logo img {
+        width: 70px;
+        height: 70px;
+      }
+      .shoe-search input {
+        font-size: 14px;
+        padding: 6px 28px 6px 36px;
+      }
+      .shoe-nav .nav-link {
+        font-size: 14px;
+        margin-left: 0;
+      }
+      .shoe-cart-badge {
+        font-size: 11px;
+        padding: 0px 3px;
+        top: -10px;
+        right: -9px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .shoe-logo img {
+        width: 60px;
+        height: 60px;
+      }
+      .shoe-search {
+        width: 100%;
+        margin: 8px 0;
+      }
+      .shoe-search input {
+        font-size: 13px;
+        padding: 5px 26px 5px 34px;
+      }
+      .shoe-nav .nav-link {
+        font-size: 13px;
+      }
+      .shoe-cart-badge {
+        font-size: 10px;
+        top: -8px;
+        right: -7px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg shoe-header">
+    <div class="container-fluid d-flex align-items-center">
+
+      <!-- Logo -->
+      <a class="shoe-logo" href="#">
+        <img src="assets/logo-original.jpg" alt="Shoe Logo">
+      </a>
+
+      <!-- Search Box -->
+      <div class="shoe-search">
+        <i class="fas fa-search search-icon" id="shoeSearchIcon"></i>
+        <input type="text" id="shoeSearchInput" placeholder="Search here">
+        <i class="fas fa-times close-icon" id="shoeCloseIcon"></i>
+      </div>
+
+      <!-- Toggle Button -->
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#shoeNavbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navigation -->
+      <div class="collapse navbar-collapse shoe-nav ms-auto" id="shoeNavbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contactus.html">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Log in</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="cart.html">
+              Cart 
+              <span class="shoe-cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="shoe-cart-badge">3</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bootstrap & JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const shoeSearchInput = document.getElementById("shoeSearchInput");
+    const shoeSearchIcon = document.getElementById("shoeSearchIcon");
+    const shoeCloseIcon = document.getElementById("shoeCloseIcon");
+
+    shoeSearchInput.addEventListener("focus", () => {
+      shoeSearchIcon.style.transform = "translateY(-50%) scaleX(1)";
+      shoeCloseIcon.style.display = "block";
+    });
+
+    shoeCloseIcon.addEventListener("click", () => {
+      shoeSearchInput.value = "";
+      shoeSearchInput.blur();
+      shoeSearchIcon.style.transform = "translateY(-50%) scaleX(-1)";
+      shoeCloseIcon.style.display = "none";
+    });
+
+    shoeSearchInput.addEventListener("blur", () => {
+      if (shoeSearchInput.value === "") {
+        shoeSearchIcon.style.transform = "translateY(-50%) scaleX(-1)";
+        shoeCloseIcon.style.display = "none";
+      }
+    });
+  </script>
+  <!-- ================================================================================================= -->
+   <div class="home1">
+    <div class="home1-heading">StepUp.in</div>
+
+    <!-- Nav Links -->
+    <div class="home1-nav-box">
+      <a href="womens.html" class="home1-nav-link" data-dropdown="women">Women</a>
+      <a href="mens.html" class="home1-nav-link" data-dropdown="men">Men</a>
+      <a href="kids.html" class="home1-nav-link" data-dropdown="kids">Kids</a>
+      <a href="#" class="home1-nav-link" data-dropdown="brands">Brands</a>
+      <a href="#" class="home1-nav-link" data-dropdown="offer">Offer</a>
+    </div>
+
+    <!-- Women Dropdown -->
+    <div class="home1-dropdown" id="women">
+      <div class="home1-dropdown-grid">
+        <!-- 1st -->
+        <div>
+          <div class="home1-subheading">New Arrivals</div>
+          <a href="#" class="home1-word">View all</a>
+        </div>
+        <!-- 2nd -->
+        <div>
+          <div class="home1-subheading">Sandals</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Flat</a>
+          <a href="#" class="home1-word">Flip Flop</a>
+          <a href="#" class="home1-word">Slider</a>
+          <a href="#" class="home1-word">Strappy</a>
+        </div>
+        <!-- 3rd -->
+         <div>
+          <div class="home1-subheading">Trainers</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Chunky</a>
+          <a href="#" class="home1-word">Lace UP</a>
+          <a href="#" class="home1-word">Slip On</a>
+          <a href="#" class="home1-word">Strappy</a>
+        </div>
+        <!-- 4th -->
+
+        <div>
+          <div class="home1-subheading">Canvas</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Lace UP</a>
+          <a href="#" class="home1-word">Slip On</a>
+        </div>
+
+        <!-- 5th -->
+         <div>
+          <div class="home1-subheading">Shoes</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Ballerina</a>
+          <a href="#" class="home1-word">Brogue</a>
+          <a href="#" class="home1-word">Flat</a>
+          <a href="#" class="home1-word">Heel</a>
+          <a href="#" class="home1-word">Leather</a>
+          <a href="#" class="home1-word">Party</a>
+          <a href="#" class="home1-word">School</a>
+        </div>
+        <!-- 6th -->
+         <div>
+          <div class="home1-subheading">Safety Footwear</div>
+          <a href="#" class="home1-word">View all</a>
+        </div>
+        <!-- 7th -->
+          <div>
+          <div class="home1-subheading">Boots</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Ankle</a>
+          <a href="#" class="home1-word">Biker</a>
+          <a href="#" class="home1-word">Heel</a>
+          <a href="#" class="home1-word">Knee</a>
+          <a href="#" class="home1-word">High</a>
+          <a href="#" class="home1-word">Lace Up</a>
+          <a href="#" class="home1-word">Leather</a>
+        </div>
+        <!-- 8th -->
+          <div>
+          <div class="home1-subheading">Slippers</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Easy Fasten</a>
+          <a href="#" class="home1-word">Full</a>
+          <a href="#" class="home1-word">Moccasin</a>
+          <a href="#" class="home1-word">Mule</a>
+          <a href="#" class="home1-word">Slipper boots</a>
+        </div>
+        <!-- Repeat 6 more sections -->
+      </div>
+    </div>
+
+    <!-- Men Dropdown -->
+    <div class="home1-dropdown" id="men">
+      <div class="home1-dropdown-grid">
+        <!-- Same structure as Women -->
+         <!-- 1st -->
+        <div>
+          <div class="home1-subheading">New Arrivals</div>
+          <a href="#" class="home1-word">View All</a>
+        </div>
+         <!-- 2nd -->
+        <div>
+          <div class="home1-subheading">Sandals</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Flat</a>
+          <a href="#" class="home1-word">Flip Flop</a>
+          <a href="#" class="home1-word">Slider</a>
+          <a href="#" class="home1-word">Strappy</a>
+        </div>
+        <!-- 3rd -->
+         <div>
+          <div class="home1-subheading">Trainers</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Chunky</a>
+          <a href="#" class="home1-word">Lace UP</a>
+          <a href="#" class="home1-word">Slip On</a>
+          <a href="#" class="home1-word">Strappy</a>
+        </div>
+        <!-- 4th -->
+
+        <div>
+          <div class="home1-subheading">Canvas</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Lace UP</a>
+          <a href="#" class="home1-word">Slip On</a>
+        </div>
+
+        <!-- 5th -->
+         <div>
+          <div class="home1-subheading">Shoes</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Brogue</a>
+          <a href="#" class="home1-word">Casual</a>
+          <a href="#" class="home1-word">Easy</a>
+          <a href="#" class="home1-word">Fasten</a>
+          <a href="#" class="home1-word">Lace Up</a>
+          <a href="#" class="home1-word">Leather</a>
+          <a href="#" class="home1-word">Loafer</a>
+          <a href="#" class="home1-word">Oxford</a>
+        </div>
+        <!-- 6th -->
+         <div>
+          <div class="home1-subheading">Safety Footwear</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Boots</a>
+          <a href="#" class="home1-word">Shoes</a>
+          <a href="#" class="home1-word">Steel toe cap</a>
+          <a href="#" class="home1-word">Trainers</a>
+        </div>
+        <!-- 7th -->
+          <div>
+          <div class="home1-subheading">Boots</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Ankle</a>
+          <a href="#" class="home1-word">Chelsea</a>
+          <a href="#" class="home1-word">Desert</a>
+          <a href="#" class="home1-word">Lace Up</a>
+          <a href="#" class="home1-word">Leather</a>
+          <a href="#" class="home1-word">Pull on</a>
+        </div>
+        <!-- 8th -->
+          <div>
+          <div class="home1-subheading">Slippers</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Full</a>
+          <a href="#" class="home1-word">Moccasin</a>
+          <a href="#" class="home1-word">Mule</a>
+        </div>
+        <!-- Repeat 7 more sections -->
+      </div>
+    </div>
+
+    <!-- Kids Dropdown -->
+    <div class="home1-dropdown" id="kids">
+      <div class="home1-dropdown-grid">
+        <!-- Same structure as Women -->
+         <!-- 1st -->
+        <div>
+          <div class="home1-subheading">Girls</div>
+          <a href="#" class="home1-word">View All</a>
+          <a href="#" class="home1-word">Sandals</a>
+          <a href="#" class="home1-word">Canvas</a>
+          <a href="#" class="home1-word">Trainers</a>
+          <a href="#" class="home1-word">Shoes</a>
+          <a href="#" class="home1-word">Boots</a>
+          <a href="#" class="home1-word">Wellies</a>
+          <a href="#" class="home1-word">Slippers</a>
+        </div>
+         <!-- 2nd -->
+        <div>
+          <div class="home1-subheading">Girls Trending</div>
+          <a href="#" class="home1-word">Save</a>
+          <a href="#" class="home1-word">New Arrivals</a>
+          <a href="#" class="home1-word">Charecter Footwear</a>
+          <a href="#" class="home1-word">Online Exclusive</a>
+          <a href="#" class="home1-word">Back to school</a>
+        </div>
+        <!-- 3rd -->
+         <div>
+          <div class="home1-subheading">Back to Schools</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Girls School Shoes</a>
+          <a href="#" class="home1-word">Boys School Shoes</a>
+        </div>
+        <!-- 4th -->
+
+        <div>
+          <div class="home1-subheading">Canvas</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Lace UP</a>
+          <a href="#" class="home1-word">Slip On</a>
+        </div>
+
+        <!-- 5th -->
+         <div>
+          <div class="home1-subheading">Boys</div>
+          <a href="#" class="home1-word">View all</a>
+          <a href="#" class="home1-word">Sandals</a>
+          <a href="#" class="home1-word">Canvas</a>
+          <a href="#" class="home1-word">Trainers</a>
+          <a href="#" class="home1-word">Shoes</a>
+          <a href="#" class="home1-word">Boots</a>
+          <a href="#" class="home1-word">Wellies</a>
+          <a href="#" class="home1-word">Slippers</a>
+        </div>
+        <!-- 6th -->
+         <div>
+          <div class="home1-subheading">Safety Footwear</div>
+          <a href="#" class="home1-word">View all</a>
+        </div>
+        <!-- 7th -->
+          <div>
+          <div class="home1-subheading">Boys Trending</div>
+          <a href="#" class="home1-word">SAVE</a>
+          <a href="#" class="home1-word">New Arrivals</a>
+          <a href="#" class="home1-word">Charecter</a>
+          <a href="#" class="home1-word">Exclusive</a>
+          <a href="#" class="home1-word">Online Exclusive</a>
+          <a href="#" class="home1-word">Back to School</a>
+        </div>
+        <!-- 8th -->
+          <div>
+          <div class="home1-subheading">Slippers</div>
+          <a href="#" class="home1-word">Boys Slippers</a>
+          <a href="#" class="home1-word">Girls Slippers</a>
+        </div>
+        <!-- ---------------------- -->
+      </div>
+    </div>
+
+    <!-- Brands Dropdown -->
+    <div class="home1-dropdown" id="brands">
+      <div class="home1-dropdown-grid brands">
+        <!-- 9 sections -->
+         <!-- 1st -->
+        <div>
+          <div class="home1-subheading">B</div>
+          <a href="#" class="home1-word">Barbie</a>
+          <a href="#" class="home1-word">Beckett</a>
+          <a href="#" class="home1-word">Bluey</a>
+          <div class="home1-subheading">C</div>
+          <a href="#" class="home1-word">Comfort Plus</a>
+          <a href="#" class="home1-word">Comfy Steps</a>
+          <a href="#" class="home1-word">Crocs</a>
+          <a href="#" class="home1-word">Cushion Walk</a>
+        </div>
+
+        <!-- 2nd -->
+         <div>
+          <div class="home1-subheading">D</div>
+          <a href="#" class="home1-word">Disney Frozen</a>
+          <a href="#" class="home1-word">Disney Stitch</a>
+          <a href="#" class="home1-word">Divaz</a>
+           <a href="#" class="home1-word">Dunlop</a>
+          <div class="home1-subheading">E</div>
+          <a href="#" class="home1-word">EarthWorks</a>
+          <div class="home1-subheading">G</div>
+          <a href="#" class="home1-word">Gabbys Dollhouse</a>
+        </div>
+        <!-- 3rd -->
+         <div>
+          <div class="home1-subheading">H</div>
+          <a href="#" class="home1-word">Heart</a>
+          <a href="#" class="home1-word">Heavenly Feet</a>
+          <a href="#" class="home1-word">Hobos</a>
+          <a href="#" class="home1-word">Hush Puppies</a>
+          <div class="home1-subheading">J</div>
+          <a href="#" class="home1-word">Jo&joe</a>
+          <a href="#" class="home1-word">Juju</a>
+        </div>
+        <!-- 4th -->
+          <div>
+          <div class="home1-subheading">K</div>
+          <a href="#" class="home1-word">Kickers</a>
+          <a href="#" class="home1-word">Keush</a>
+          <div class="home1-subheading">L</div>
+          <a href="#" class="home1-word">Lambretta</a>
+          <a href="#" class="home1-word">Lilley</a>
+          <a href="#" class="home1-word">Lol</a>
+          <a href="#" class="home1-word">Lotus</a>
+          <a href="#" class="home1-word">Lunar</a>
+        </div>
+        <!-- 5th -->
+         <div>
+          <div class="home1-subheading">M</div>
+          <a href="#" class="home1-word">Marco</a>
+          <a href="#" class="home1-word">Lozzi</a>
+          <a href="#" class="home1-word">Marvel</a>
+          <a href="#" class="home1-word">Maya</a>
+           <a href="#" class="home1-word">grace</a>
+          <div class="home1-subheading">O</div>
+          <a href="#" class="home1-word">Original Penguine</a>
+          <a href="#" class="home1-word">Osaga</a>
+        </div>
+
+        <!-- 6th -->
+         <div>
+          <div class="home1-subheading">P</div>
+          <a href="#" class="home1-word">Paw Patrol</a>
+          <a href="#" class="home1-word">Pokemon</a>
+          <div class="home1-subheading">R</div>
+          <a href="#" class="home1-word">Red Fish</a>
+          <a href="#" class="home1-word">Red Level</a>
+          <a href="#" class="home1-word">Regatta</a>
+          <a href="#" class="home1-word">Rieker</a>
+           <a href="#" class="home1-word">Rocket Dog</a>
+        </div>
+        <!-- 7th -->
+         <div>
+          <div class="home1-subheading">S</div>
+          <a href="#" class="home1-word">Sketchers</a>
+          <a href="#" class="home1-word">Soft line</a>
+          <a href="#" class="home1-word">Softlites</a>
+          <a href="#" class="home1-word">Spider-man</a>
+          <a href="#" class="home1-word">Stone creek</a>
+          <a href="#" class="home1-word">Super mario</a>
+        </div>
+        <!-- 8th -->
+          <div>
+          <div class="home1-subheading">T</div>
+          <a href="#" class="home1-word">Totes isotoner</a>
+          <a href="#" class="home1-word">Trespass</a>
+          <a href="#" class="home1-word">Truffle</a>
+          <a href="#" class="home1-word">Trux</a>
+           <div class="home1-subheading">U</div>
+          <a href="#" class="home1-word">Umbro</a>
+        </div>
+        <!-- 9th -->
+          <div>
+          <div class="home1-subheading">W</div>
+          <a href="#" class="home1-word">Walkright</a>
+          <a href="#" class="home1-word">Wednesday</a>
+          <a href="#" class="home1-word">Wrangler</a>
+           <div class="home1-subheading">X</div>
+          <a href="#" class="home1-word">XL</a>
+        </div>
+        <!-- Repeat 8 more sections -->
+      </div>
+    </div>
+
+    <!-- Offer Dropdown -->
+    <div class="home1-offer-box" id="offer">
+      <a href="#" class="home1-offer-word">SAVE</a>
+      <a href="#" class="home1-offer-word">Two Pairs for thousand</a>
+      <a href="#" class="home1-offer-word">Clerance Outlet</a>
+      <a href="#" class="home1-offer-word">Boots Sale</a>
+      <a href="#" class="home1-offer-word">View all Offers</a>
+    </div>
+  </div>
+
+  <script>
+    const navLinks = document.querySelectorAll(".home1-nav-link");
+    const dropdowns = document.querySelectorAll(".home1-dropdown, .home1-offer-box");
+
+    navLinks.forEach(link => {
+      const dropdownId = link.dataset.dropdown;
+      const dropdown = document.getElementById(dropdownId);
+
+      if (["women", "men", "kids"].includes(dropdownId)) {
+        // Hover dropdowns
+        link.addEventListener("mouseenter", () => {
+          closeAll();
+          dropdown.style.display = "block";
+          link.classList.add("active");
+        });
+        dropdown.addEventListener("mouseleave", () => {
+          dropdown.style.display = "none";
+          link.classList.remove("active");
+        });
+      } else {
+        // Click dropdowns (Brands & Offer)
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (dropdown.style.display === "block") {
+            dropdown.style.display = "none";
+            link.classList.remove("active");
+          } else {
+            closeAll();
+            dropdown.style.display = "block";
+            link.classList.add("active");
+          }
+        });
+      }
+    });
+
+    // Close all dropdowns
+    function closeAll() {
+      dropdowns.forEach(d => d.style.display = "none");
+      navLinks.forEach(l => l.classList.remove("active"));
+    }
+
+    // Close on outside click
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".home1-nav-box") && !e.target.closest(".home1-dropdown") && !e.target.closest(".home1-offer-box")) {
+        closeAll();
+      }
+    });
+  </script>
+  <!-- ======================================================================================== -->
+  <div class="slider-container">
+    <div class="slider-box">
+
+      <!-- Slide 1 -->
+      <div class="slide active">
+        <img src="assets/home2.1-scroll.PNG" alt="Slide 1">
+        <div class="overlay-box overlay-1">
+          <p>Flat 50% Sale <br> Kids shoes</p>
+        </div>
+        <a href="kids.html" class="shop-btn btn-1">Shop Now</a>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="assets/home2.2-scroll.png" alt="Slide 2">
+        <div class="overlay-box overlay-2">
+          <p>Womens High Heels <br> Flat 30% offer for your <br> First order</p>
+        </div>
+        <a href="womens.html" class="shop-btn btn-2">Shop Now</a>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide">
+        <img src="assets/home2.3-scroll.png" alt="Slide 3">
+        <div style="background-color: transparent;" class="overlay-box overlay-3">
+          <p>Men's Wear high heel <br> office shoe only 40% <br> discount today only </p>
+        </div>
+        <a href="mens.html" class="shop-btn btn-3">Shop Now</a>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="slide">
+        <img src="assets/home2.4-scroll.png" alt="Slide 4">
+        <div class="overlay-box overlay-4">
+          <p>Womens red color <br> high heel for party <br> for your first order ger a free gift</p>
+        </div>
+        <a href="womens.html" class="shop-btn btn-4">Shop Now</a>
+      </div>
+
+      <!-- Radio Buttons -->
+      <div class="slider-controls">
+        <div class="slider-radio active" data-index="0"></div>
+        <div class="slider-radio" data-index="1"></div>
+        <div class="slider-radio" data-index="2"></div>
+        <div class="slider-radio" data-index="3"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const radios = document.querySelectorAll(".slider-radio");
+    let currentIndex = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove("active"));
+      radios.forEach(r => r.classList.remove("active"));
+
+      slides[index].classList.add("active");
+      radios[index].classList.add("active");
+
+      currentIndex = index;
+    }
+
+    // Auto slide function
+    function startAutoSlide() {
+      slideInterval = setInterval(() => {
+        let nextIndex = (currentIndex + 1) % slides.length;
+        showSlide(nextIndex);
+      }, 4000); // 4 seconds
+    }
+
+    // Manual click on radio buttons
+    radios.forEach((radio, index) => {
+      radio.addEventListener("click", () => {
+        showSlide(index);
+        clearInterval(slideInterval);
+        startAutoSlide(); // restart auto-slide
+      });
+    });
+
+    // Start auto-slide
+    startAutoSlide();
+  </script>
+  <!-- ========================================================================== -->
+   <section class="home3-section">
+    <h2 class="home3-title">Overview</h2>
+    <p class="home3-description">
+     "Explore our curated selection of hight-quality shoes for every occasion. From durable athletic shoes design for peak perfonmance to stylish casual sneakers and elegant dress shoes, we offer a diverse range of footwear to suit your needs. Our user-friendly intrface makes it easy to browse our collection and find the perfrct pair, while detailed product descriptions and high-quality images ensure you make an informed decision. join our community of style and discover your next favourite shoe!"
+    </p>
+  </section>
+  <!-- ================================================================================= -->
+   <section class="home4-section">
+    <h2 class="home4-title">What are you looking for?</h2>
+
+    <div class="home4-wrapper">
+      <!-- Box 1 -->
+      <div class="home4-box">
+        <a href="mens.html">
+          <img src="assets/image.png" alt="Category 1">
+        </a>
+        <h3 class="home4-subheading">Mens</h3>
+      </div>
+
+      <!-- Box 2 -->
+      <div class="home4-box">
+        <a href="womens.html">
+          <img src="assets/image (2).png" alt="Category 2">
+        </a>
+        <h3 class="home4-subheading">Womens</h3>
+      </div>
+
+      <!-- Box 3 -->
+      <div class="home4-box">
+        <a href="kids.html">
+          <img src="assets/image (3).png" alt="Category 3">
+        </a>
+        <h3 class="home4-subheading">Kids</h3>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================================================== -->
+   <section class="home5-section">
+    <h2 class="home5-title">New & Trending</h2>
+
+    <div class="home5-grid">
+      <!-- Box 1 -->
+      <div class="home5-box">
+        <a href="womens.html">
+          <img src="assets/home5.1.jpg" alt="Product 1">
+        </a>
+        <p class="home5-product-name">Ophelia Womens Silver Diamante Heel</p>
+        <p class="home5-price">MRP: ₹ 2,799</p>
+      </div>
+
+      <!-- Box 2 -->
+      <div class="home5-box">
+        <a href="womens.html">
+          <img src="assets/home5.2.jpg" alt="Product 2">
+        </a>
+        <p class="home5-product-name">Billie Womens Silver Diamante Heel</p>
+        <p class="home5-price">MRP: ₹ 3,000</p>
+      </div>
+
+      <!-- Box 3 -->
+      <div class="home5-box">
+        <a href="womens.html">
+          <img src="assets/home5.3.jpg" alt="Product 3">
+        </a>
+        <p class="home5-product-name">Drew Womens Blush Diamante Slip On Shoe</p>
+        <p class="home5-price">MRP: ₹ 2,599</p>
+      </div>
+
+      <!-- Box 4 -->
+      <div class="home5-box">
+        <a href="womens.html">
+          <img src="assets/home5.4.jpg" alt="Product 4">
+        </a>
+        <p class="home5-product-name">Drew Womens Navy Diamante Slip On Shoe </p>
+        <p class="home5-price">MRP: ₹ 1,299</p>
+      </div>
+
+      <!-- Box 5 -->
+      <div class="home5-box">
+        <a href="mens.html">
+          <img src="assets/home5.5.jpg" alt="Product 5">
+        </a>
+        <p class="home5-product-name">Weaver Mens Navy Lace Up Trainer</p>
+        <p class="home5-price">MRP: ₹ 2,799</p>
+      </div>
+
+      <!-- Box 6 -->
+      <div class="home5-box">
+        <a href="mens.html">
+          <img src="assets/home5.6.jpg" alt="Product 6">
+        </a>
+        <p class="home5-product-name">Weaver Mens White Lace Up Trainer</p>
+        <p class="home5-price">MRP: ₹ 2,259</p>
+      </div>
+
+      <!-- Box 7 -->
+      <div class="home5-box">
+        <a href="kids.html">
+          <img src="assets/home5.7.jpg" alt="Product 7">
+        </a>
+        <p class="home5-product-name">Calista Girls Pink Daisy Print Sandal</p>
+        <p class="home5-price">MRP: ₹ 2,899</p>
+      </div>
+
+      <!-- Box 8 -->
+      <div class="home5-box">
+        <a href="kids.html">
+          <img src="assets/home5.8.jpg" alt="Product 8">
+        </a>
+        <p class="home5-product-name">Colby Boys Blue Dinosaur Canvas</p>
+        <p class="home5-price">MRP: ₹ 3,299</p>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================================================== -->
+    <div class="home6-section">
+    <div class="home6-box">
+      <a href="#" class="home6-view-btn">View all</a>
+
+      <div class="home6-offer-bar">
+        <img src="assets/gift image -rm bg.png" alt="Gift Icon">
+        <span>Get your first order with free gift</span>
+        <img src="assets/gift image -rm bg.png" alt="Offer Icon">
+        <span>& 50 % offer</span>
+        <img class="yellow-icon" src="assets/yellow-small-icon-Photoroom.png" alt="Star Icon">
+      </div>
+    </div>
+  </div>
+  <!-- =========================================================================================== -->
+   <!-- Footer Section -->
+<footer class="footer1-section">
+  <div class="footer1-container">
+
+    <!-- Contact Us -->
+    <div class="footer1-box">
+      <h3 class="footer1-title">Contact Us</h3>
+      <p class="footer1-text">We'd love to hear from you !</p>
+      <p class="footer1-text">Landline: xxxxxxxxxx</p>
+      <p class="footer1-text">WhatsApp: +91xxxxxxxxxx</p>
+      <p class="footer1-text">Email: stepup@gmail.com</p>
+      <p class="footer1-text">Address : 2/38, yyyyyyyyyy,</p>
+      <p class="footer1-text">Tenkasi, Tamilnadu, India.</p>
+    </div>
+
+    <!-- Shop -->
+    <div class="footer1-box">
+      <h3 class="footer1-title">Shop</h3>
+      <ul style="margin-left: 20px;" class="footer1-list">
+        <li><a href="#">New in</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Heels</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Info -->
+    <div class="footer1-box">
+      <h3 class="footer1-title">Info</h3>
+      <ul style="margin-left: 20px;" class="footer1-list">
+        <li><a href="#">Search</a></li>
+        <li><a href="#">Return & Exchange Policy</a></li>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Terms of service</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Blogs</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer1-box">
+      <h3 class="footer1-title">Social Media</h3>
+      <div class="footer1-socials">
+        <a href="#"><img src="assets/facebook.PNG" alt="Facebook"></a>
+        <a href="#"><img src="assets/instagram.PNG" alt="Instagram"></a>
+        <a href="#"><img src="assets/twitter.PNG" alt="Twitter"></a>
+        <a href="#"><img src="assets/meta.PNG" alt="Meta"></a>
+      </div>
+    </div>
+
+    <!-- Subscribe -->
+    <div class="footer1-box">
+      <h3 class="footer1-title">Let's stay in touch !</h3>
+      <p class="footer1-subtext">
+        Sign up for exclusive offers, original stories events and more.
+      </p>
+      <label class="footer1-label">Email id</label>
+      <input type="email" class="footer1-input" placeholder="Enter your email">
+      <button class="footer1-btn">Subscribe</button>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
